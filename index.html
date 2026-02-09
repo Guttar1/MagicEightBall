@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="Roman Pankov" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Eight Ball</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+      color: #222;
+    }
+    .card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    h1 { margin-top: 0; }
+    #log {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .entry {
+      padding: 10px 0;
+      border-bottom: 1px solid #e6e6e6;
+    }
+    .entry:last-child { border-bottom: none; }
+    .label { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Magic Eight Ball</h1>
+    <p>Follow the prompts to ask yes/no questions.</p>
+
+    <div id="log">
+      <div class="entry">Results will appear here after your first question.</div>
+    </div>
+  </div>
+
+  <script>
+    // 8 responses (array)
+    let responses = [
+      "Yes — absolutely.",
+      "No — definitely not.",
+      "Maybe… try again later.",
+      "The signs point to yes.",
+      "Very doubtful.",
+      "It is certain.",
+      "I wouldn’t count on it.",
+      "Better not tell you now."
+    ];
+
+    let playAgain = "yes";
+    let outputHTML = "";
+
+    // Repeat until the user chooses to stop
+    while (playAgain === "yes") {
+      // Prompt the player for their question
+      let question = prompt("Ask the Magic Eight Ball a YES/NO question:");
+
+      // Nested routine: validate input (inner loop)
+      while (question === null || question.trim() === "") {
+        question = prompt("Please type a real question (not blank):");
+      }
+
+      // Randomizer selects an answer
+      let randomIndex = Math.floor(Math.random() * responses.length);
+      let answer = responses[randomIndex];
+
+      // Display result
+      alert("You asked: " + question + "\nMagic Eight Ball says: " + answer);
+
+      // Display on page (log)
+      outputHTML +=
+        '<div class="entry">' +
+          '<div><span class="label">Question:</span> ' + question + '</div>' +
+          '<div><span class="label">Answer:</span> ' + answer + '</div>' +
+        '</div>';
+
+      document.getElementById("log").innerHTML = outputHTML;
+
+      // Ask to continue
+      playAgain = prompt("Ask another question? (yes/no)");
+
+      // Normalize
+      if (playAgain === null) {
+        playAgain = "no";
+      } else {
+        playAgain = playAgain.trim().toLowerCase();
+        if (playAgain !== "yes") {
+          playAgain = "no";
+        }
+      }
+    }
+
+    // End message
+    outputHTML += '<div class="entry"><strong>Thanks for playing!</strong></div>';
+    document.getElementById("log").innerHTML = outputHTML;
+  </script>
+</body>
+</html>
